@@ -31,6 +31,10 @@ with no manual setup. The service answers on `$PORT` (default 8080) and exposes 
 
 ## The video
 
-`demo/Dark-Factory-Demo.mp4` (2 minutes 8) is assembled from screenshots taken during this run: the Band
-room while the builder was writing the service, the stage-1 harness output verbatim (8 of 8), and the
-repository. It is a slideshow of real captures, not a live screen recording, and it says so on screen.
+`demo/Dark-Factory-Demo.mp4` (42 seconds) is a screen capture of the room itself, taken in the BAND
+console on 19 Dec 2026: the "Dark Factory — submitted run (19 Dec 2026)" room scrolled from the
+builder's later parts up to the operator's final message, where the harness prints `stage 1: pass`
+and `8 passed in 0.11s`. Every frame is the console's own rendering of the room — no cards, no
+slides, nothing added to the picture. The capture was made by scrolling the message pane in fixed
+steps and saving the screen at each step, so the motion is a sequence of still frames of the live
+console rather than a video recorder's stream.
