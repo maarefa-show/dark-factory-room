@@ -1,21 +1,35 @@
-# Running stage 1
-
-The service is a single Python file with no third-party dependencies (standard library only).
+# Run the Exposure Service (Stage 1)
 
 ## Build
 
-    docker build -t exposure-stage-1 .
+```bash
+docker build -t exposure-stage1 .
+```
 
 ## Run
 
-    docker run --rm -p 8080:8080 exposure-stage-1
+```bash
+docker run -d \
+  --name exposure-stage1 \
+  -e PORT=8080 \
+  -p 8080:8080 \
+  -v exposure-data:/data \
+  exposure-stage1
+```
 
-The container listens on `PORT` (default `8080`) and answers `GET /health` as soon as it is up.
+The service will be available at `http://localhost:8080`.
 
-## Check it is alive
+## Health Check
 
-    curl -sS http://127.0.0.1:8080/health
+```bash
+curl http://localhost:8080/health
+```
 
-## Without Docker
+Expected response: `{"status": "ok"}`
 
-    python3 app.py 8080
+## Notes
+
+- The service uses SQLite with WAL mode for persistence. The database is stored in `/data/exposure.db` inside the container.
+- The `-v exposure-data:/data` mount ensures state survives container restarts.
+- No outbound network access is required at runtime.
+- The service starts within 60 seconds and handles up to 50 concurrent requests.
