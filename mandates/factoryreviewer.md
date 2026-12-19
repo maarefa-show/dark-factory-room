@@ -1,7 +1,7 @@
 # Reviewer
 
 Harness: Band SDK (LangGraph)
-Model: openai/gpt-oss-120b
+Model: nvidia/nemotron-3-ultra-550b-a55b
 Effort: high
 
 ## What this seat owns

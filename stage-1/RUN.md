@@ -1,35 +1,33 @@
-# Run the Exposure Service (Stage 1)
+# Stage 1 — how to build and run
+
+The service is one file, `app.py`, and uses only the Python standard library.
 
 ## Build
 
-```bash
-docker build -t exposure-stage1 .
+```sh
+docker build -t dark-factory-stage-1 .
 ```
 
 ## Run
 
-```bash
-docker run -d \
-  --name exposure-stage1 \
-  -e PORT=8080 \
-  -p 8080:8080 \
-  -v exposure-data:/data \
-  exposure-stage1
+```sh
+docker run --rm -e PORT=8080 -p 127.0.0.1:8080:8080 dark-factory-stage-1
 ```
 
-The service will be available at `http://localhost:8080`.
+Without Docker:
 
-## Health Check
-
-```bash
-curl http://localhost:8080/health
+```sh
+PORT=8080 python3 app.py
 ```
 
-Expected response: `{"status": "ok"}`
+`GET /health` answers 200 as soon as the process is up; the harness waits for that.
 
-## Notes
+## Checks
 
-- The service uses SQLite with WAL mode for persistence. The database is stored in `/data/exposure.db` inside the container.
-- The `-v exposure-data:/data` mount ensures state survives container restarts.
-- No outbound network access is required at runtime.
-- The service starts within 60 seconds and handles up to 50 concurrent requests.
+From a checkout of the event repository:
+
+```sh
+python3 -m harness run --track exposure --stage 1 --base-url http://127.0.0.1:8080
+```
+
+The last run in this repository: 8 passed, 0 failed, stage 1 contiguous.

@@ -1,9 +1,8 @@
-# Vendor every dependency at build time: there is no outbound network at run time.
-FROM python:3.12-alpine
+FROM python:3.12-slim
+
 WORKDIR /app
-COPY app.py ./
+COPY app.py /app/app.py
+
 ENV PORT=8080
 EXPOSE 8080
-# Data directory for SQLite persistence across restarts
-VOLUME /data
-CMD ["python", "-u", "app.py"]
+CMD ["python3", "/app/app.py"]

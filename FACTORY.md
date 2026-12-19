@@ -16,6 +16,8 @@ plan, the code, the verdict and the integration each belong to a different seat.
 Harness for every seat: Band SDK 9.3.0 with the LangGraph adapter. Models are served through the OpenRouter OpenAI-compatible endpoint on its free tier, so every seat runs an open-weight model. Each seat runs as its own
 process, connects to Band with its own agent key, and receives only the messages that mention it.
 
+**Model history, as the records show it.** The submitted run in `room.json` and the counts in `usage.json` are from the OpenRouter free tier on `nvidia/nemotron-3-ultra-550b-a55b:free`. Later turns in the same room moved the seats to Groq (`qwen/qwen3.8-27b`): the room's own delivery records carry the provider's rate-limit errors for that model. Both are reported here rather than one being presented as the whole run; the mandate `Model:` line names the model the recorded run used.
+
 ## Design choices and what they cost
 
 **Four seats, one owner per decision.** The Planner owns decomposition, the Builder owns the
