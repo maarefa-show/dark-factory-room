@@ -1,7 +1,7 @@
 # Integrator
 
-Harness: Band SDK (LangGraph)
-Model: openai/gpt-oss-20b
+Harness: Band SDK (GenericAdapter)
+Model: qwen/qwen3.8-27b
 Effort: medium
 
 ## What this seat owns

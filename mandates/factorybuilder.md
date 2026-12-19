@@ -1,7 +1,7 @@
 # Builder
 
-Harness: Band SDK (LangGraph)
-Model: openai/gpt-oss-120b
+Harness: Band SDK (GenericAdapter)
+Model: qwen/qwen3.8-27b
 Effort: high
 
 ## What this seat owns

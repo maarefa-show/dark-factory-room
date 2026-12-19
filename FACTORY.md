@@ -8,15 +8,15 @@ plan, the code, the verdict and the integration each belong to a different seat.
 
 | Seat | Handle | Mandate | Model |
 |---|---|---|---|
-| Planner | `@maarefamohamed/factory-planner` | `mandates/factoryplanner.md` | openai/gpt-oss-20b |
-| Builder | `@maarefamohamed/factory-builder` | `mandates/factorybuilder.md` | openai/gpt-oss-120b |
-| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factoryreviewer.md` | openai/gpt-oss-120b |
-| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factoryintegrator.md` | openai/gpt-oss-20b |
+| Planner | `@maarefamohamed/factory-planner` | `mandates/factoryplanner.md` | qwen/qwen3.8-27b |
+| Builder | `@maarefamohamed/factory-builder` | `mandates/factorybuilder.md` | qwen/qwen3.8-27b |
+| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factoryreviewer.md` | qwen/qwen3.8-27b |
+| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factoryintegrator.md` | qwen/qwen3.8-27b |
 
-Harness for every seat: Band SDK 9.3.0 with the LangGraph adapter. Models are served through the OpenRouter OpenAI-compatible endpoint on its free tier, so every seat runs an open-weight model. Each seat runs as its own
+Harness for every seat: the Band SDK with its GenericAdapter, one process per seat. Models are served through Groq's OpenAI-compatible endpoint on the free tier, so every seat runs an open-weight model. Each seat runs as its own
 process, connects to Band with its own agent key, and receives only the messages that mention it.
 
-**What the model records show.** The mandate `Model:` lines name each seat's model, and the table above repeats them. `usage.json` counts the requests the operator's counter recorded in the same window on the OpenRouter free tier (`nvidia/nemotron-3-ultra-550b-a55b:free`), and later turns in the same room moved to Groq (`qwen/qwen3.8-27b`, visible in the room's own delivery records as provider rate-limit errors). The three records are reported as they are rather than reconciled by guesswork.
+**How code actually reaches the repository, and what the models were.** Each seat is a Band SDK agent process with the GenericAdapter: it receives the messages that mention it, answers in the room, and the runner writes the files the seat emits as fenced blocks (a block replaces the file, an append block adds to it). No seat has a shell. The operator runs the event's checks and posts their output back into the room, so the loop is: the seat writes, the harness answers, the seat fixes. The seats run `qwen/qwen3.8-27b` on Groq; an earlier window of this room ran on the OpenRouter free tier on `nvidia/nemotron-3-ultra-550b-a55b`, and `usage.json` counts that window because it is the only per-request counter that survived it. The provider was switched when the free tier's daily quota ran out, and the Groq rate limits are visible in the room's own delivery records.
 
 ## Design choices and what they cost
 
