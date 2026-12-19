@@ -31,6 +31,6 @@ with no manual setup. The service answers on `$PORT` (default 8080) and exposes 
 
 ## The video
 
-`demo/Dark-Factory-Demo.mp4` (2 minutes 10) is assembled from screenshots taken during this run: the Band
-room while the builder was writing the service, the stage-1 harness output verbatim, and the repository.
-It is a slideshow of real captures, not a live screen recording, and it says so on screen.
+`demo/Dark-Factory-Demo.mp4` (2 minutes 8) is assembled from screenshots taken during this run: the Band
+room while the builder was writing the service, the stage-1 harness output verbatim (8 of 8), and the
+repository. It is a slideshow of real captures, not a live screen recording, and it says so on screen.
