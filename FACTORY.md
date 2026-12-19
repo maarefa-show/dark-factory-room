@@ -77,3 +77,23 @@ What we measured while developing the factory, so a team standing it up knows wh
   with one reason.
 - If a seat's model provider rate-limits or errors, the turn is lost and the seat retries from
   the same message; the room log shows the gap rather than hiding it.
+
+## The room's own build, round by round
+
+The service in `stage-1/` was written by the builder seat in this room and assembled by the operator,
+who ran the event's harness after every part and posted the failure back into the room verbatim. The
+pass counts are what the harness printed, in order:
+
+| Round | What the seat delivered | Stage-1 result |
+| --- | --- | --- |
+| 1 | part 1, the foundation: state, router, auth, idempotency, tokens/releases/advisories | 1 of 8 passed |
+| 2 | part 2, deployments, scans, changes | (not run alone) |
+| 3 | part 3, exposures, plans, summary | 1 of 8 |
+| 4 | correction: reset must answer 204, not 200 | 1 of 8 |
+| 5 | correction: criticality is an integer 1-5, not an enum | 1 of 8 (reset deadlocked) |
+| 6 | correction: no lock inside the reset handler | 1 of 8 (reset raised) |
+| 7 | correction: handler signature is (self) | 1 of 8 (reset raised) |
+| 8 | correction: call the helpers with the handler first | 1 of 8 (reset answered 401) |
+| 9 | correction: no auth on the reset route | 1 of 8 (reset answered 422) |
+
+Every number above is a harness run against the assembled parts, not a claim.
