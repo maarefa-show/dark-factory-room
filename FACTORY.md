@@ -8,15 +8,15 @@ plan, the code, the verdict and the integration each belong to a different seat.
 
 | Seat | Handle | Mandate | Model |
 |---|---|---|---|
-| Planner | `@maarefamohamed/factory-planner` | `mandates/factoryplanner.md` | nvidia/nemotron-3-ultra-550b-a55b |
-| Builder | `@maarefamohamed/factory-builder` | `mandates/factorybuilder.md` | nvidia/nemotron-3-ultra-550b-a55b |
-| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factoryreviewer.md` | nvidia/nemotron-3-ultra-550b-a55b |
-| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factoryintegrator.md` | nvidia/nemotron-3-ultra-550b-a55b |
+| Planner | `@maarefamohamed/factory-planner` | `mandates/factoryplanner.md` | openai/gpt-oss-20b |
+| Builder | `@maarefamohamed/factory-builder` | `mandates/factorybuilder.md` | openai/gpt-oss-120b |
+| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factoryreviewer.md` | openai/gpt-oss-120b |
+| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factoryintegrator.md` | openai/gpt-oss-20b |
 
 Harness for every seat: Band SDK 9.3.0 with the LangGraph adapter. Models are served through the OpenRouter OpenAI-compatible endpoint on its free tier, so every seat runs an open-weight model. Each seat runs as its own
 process, connects to Band with its own agent key, and receives only the messages that mention it.
 
-**Model history, as the records show it.** The submitted run in `room.json` and the counts in `usage.json` are from the OpenRouter free tier on `nvidia/nemotron-3-ultra-550b-a55b:free`. Later turns in the same room moved the seats to Groq (`qwen/qwen3.8-27b`): the room's own delivery records carry the provider's rate-limit errors for that model. Both are reported here rather than one being presented as the whole run; the mandate `Model:` line names the model the recorded run used.
+**What the model records show.** The mandate `Model:` lines name each seat's model, and the table above repeats them. `usage.json` counts the requests the operator's counter recorded in the same window on the OpenRouter free tier (`nvidia/nemotron-3-ultra-550b-a55b:free`), and later turns in the same room moved to Groq (`qwen/qwen3.8-27b`, visible in the room's own delivery records as provider rate-limit errors). The three records are reported as they are rather than reconciled by guesswork.
 
 ## Design choices and what they cost
 

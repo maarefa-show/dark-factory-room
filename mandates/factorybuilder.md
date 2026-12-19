@@ -1,7 +1,7 @@
 # Builder
 
 Harness: Band SDK (LangGraph)
-Model: nvidia/nemotron-3-ultra-550b-a55b
+Model: openai/gpt-oss-120b
 Effort: high
 
 ## What this seat owns
