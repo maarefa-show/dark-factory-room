@@ -106,7 +106,56 @@ at the end of round 29 — the exposures arithmetic and everything downstream of
 changes) is where the run currently stands. The room holds every one of those messages.
 
 By round 33 the surface had moved a long way: reset, releases, advisories and scans answer
-correctly, and `/exposures` returns rows. The suite still reports 7 failed, 1 passed, and the
-process now dies on a request that follows a 404 on an unimplemented route — the next thing to
-find. The rounds are slow because the seat's free model is capped at 1,000 output tokens a
+correctly, and `/exposures` returns rows. The suite still reported 7 failed, 1 passed at that
+point. The rounds are slow because the seat's free model is capped at 1,000 output tokens a
 minute, so each message carries about 3 KB of code.
+
+## Where the room finished: 8 of 8
+
+Rounds 34 to 74 ran the same loop to the end. The last run of the event's harness against the
+assembled room parts printed **8 passed** (stage 1, `--track exposure --base-url`, 19 Dec 2026
+12:06 Cairo). The service in `stage-1/app.py` is that assembled room code, not a separate build.
+
+The defects those rounds closed, in the order the harness printed them:
+
+- `GET /exposures` answered nothing at all, then answered an empty list: the seat iterated
+  `STATE["scans"]` as a list of scans instead of a dict keyed by deployment, and compared
+  versions as strings instead of dotted integer tuples.
+- `GET /deployments/{id}` raised `KeyError: 'packages'`; a deployment record has no `packages`
+  of its own, its packages come from its latest scan.
+- `POST /tokens` invented a token and answered 201 where the contract wants the token it was
+  given and a 200.
+- The decisive one: `POST /_test/reset` replaced the module-level `STATE` with a fresh dict
+  instead of clearing it in place, so every handler imported into another module kept the old
+  dict. The service ran on two different states at once, which is why plans, summary and the
+  deployment reads disagreed with each other no matter what the seat wrote. Clearing in place
+  took the suite from 5 to 7 of 8 in one round.
+- `fix_by` is not a constant: 7 days at severity 90 and above, 30 at 70 to 89, 90 at 40 to 69,
+  180 below 40. The seat had it at 30 for everything.
+- An exposure opens on the day the advisory is published, not on the day of the latest scan:
+  `opened_day = max(published_day, first day the deployment was seen running that version)`, and
+  the scan handler now records that first-seen day.
+- A plan's `windows` test is `day mod 7 in windows`, not `day in windows`.
+- `GET /summary` reports the highest day the service has accepted anywhere — releases, plans,
+  changes and scans included — not just the newest scan.
+- `GET /advisories/{id}` was missing entirely.
+
+## What the operator added to the seats' code
+
+The parts are the seat's: every handler body in `stage-1/app.py` came out of the builder seat's
+messages in the room. The operator, in the integrator role, wrote the assembly and nothing else:
+
+- `build.py`, the assembler that loads the parts in order, injects the shared helpers defined in
+  part 1 into every later part, applies each part's `REBIND` table to the handler class and
+  collects each part's `ROUTES` rows into one route table.
+- The mechanical repairs a single-file service needs: stripping the seat's relative imports
+  (`from .helpers import ...`, `from band import ...`) and dropping part 14, which never parsed.
+- A thin adapter so a part that calls a helper as a method (`self.require_role({"ops"})`) and a
+  part that calls it as a function (`require_role(self, {"ops"})`) both work, and so a handler
+  that returns `(status, body)` instead of writing it is still answered.
+- `stage-1/app.py` itself is generated from the parts by that assembler; no handler logic was
+  typed by hand.
+
+Everything the operator ran was posted back into the room as the harness printed it, and the
+seat wrote the next part from that output. The number in this file is the number the harness
+printed.
