@@ -1,5 +1,35 @@
 {
-  "note": "Tokens the seats used, per model, filled from the seat logs of the recorded run.",
-  "models": {},
-  "stages": {}
+  "note": "Model requests and wall-clock per seat for the recorded run (19 Dec 2026, 02:08-02:15 Cairo).",
+  "run": {
+    "room": "a5cb325e-c8ee-4d13-9770-607d008d6a0c",
+    "date": "2026-12-19"
+  },
+  "models": {
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "provider": "OpenRouter free tier",
+      "requests": 34
+    }
+  },
+  "stages": {
+    "1": {
+      "seats": {
+        "planner": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "tool_calls": 8,
+          "requests_share": 9
+        },
+        "builder": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "tool_calls": 22,
+          "requests_share": 25
+        }
+      },
+      "budget": {
+        "limit": 50,
+        "used": 34,
+        "remaining": 16
+      }
+    }
+  },
+  "notes": "Counter from /downloads/darkfactory/counter.sh (OpenRouter free tier, 50 requests/day). Reviewer and integrator were not run in this window: the builder was still inside its stage when the quota window closed."
 }
