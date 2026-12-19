@@ -97,3 +97,10 @@ pass counts are what the harness printed, in order:
 | 9 | correction: no auth on the reset route | 1 of 8 (reset answered 422) |
 
 Every number above is a harness run against the assembled parts, not a claim.
+
+Rounds 10 to 29 continued the same way, each one a single defect the harness printed and the seat
+then fixed: the reset route's status code, its state shape, its token loading; the release and
+advisory handlers' required fields; the scan handler's idempotency helper; the exposures handler's
+query parsing, signature and iteration over the state dicts. Stage-1 still reports 7 failed, 1 passed
+at the end of round 29 — the exposures arithmetic and everything downstream of it (plans, summary,
+changes) is where the run currently stands. The room holds every one of those messages.
