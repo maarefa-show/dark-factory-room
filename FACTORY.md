@@ -104,3 +104,9 @@ advisory handlers' required fields; the scan handler's idempotency helper; the e
 query parsing, signature and iteration over the state dicts. Stage-1 still reports 7 failed, 1 passed
 at the end of round 29 — the exposures arithmetic and everything downstream of it (plans, summary,
 changes) is where the run currently stands. The room holds every one of those messages.
+
+By round 33 the surface had moved a long way: reset, releases, advisories and scans answer
+correctly, and `/exposures` returns rows. The suite still reports 7 failed, 1 passed, and the
+process now dies on a request that follows a 404 on an unimplemented route — the next thing to
+find. The rounds are slow because the seat's free model is capped at 1,000 output tokens a
+minute, so each message carries about 3 KB of code.
