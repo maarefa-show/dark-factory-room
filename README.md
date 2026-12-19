@@ -28,3 +28,9 @@ against the previous one.
 
 Every stage folder has a `RUN.md` with the command that builds and starts that stage's service
 with no manual setup. The service answers on `$PORT` (default 8080) and exposes `GET /health`.
+
+## The video
+
+`demo/Dark-Factory-Demo.mp4` (2 minutes 10) is assembled from screenshots taken during this run: the Band
+room while the builder was writing the service, the stage-1 harness output verbatim, and the repository.
+It is a slideshow of real captures, not a live screen recording, and it says so on screen.
