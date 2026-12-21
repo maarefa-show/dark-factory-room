@@ -1,5 +1,5 @@
 {
-  "note": "Model requests and wall-clock per seat for the recorded run (19 Dec 2026, 02:08-02:15 Cairo).",
+  "note": "Model requests and wall-clock per seat for the DISPATCH WINDOW ONLY (19 Dec 2026, 02:08-02:15 Cairo). This file does not cover the later build window (08:21-10:25 UTC, qwen/qwen3.8-27b on Groq), for which no per-request counter was kept: that window's requests, tokens and spend are recorded as 'not recorded' in FACTORY.md. Reviewer and integrator did not run in this window.",
   "run": {
     "room": "a5cb325e-c8ee-4d13-9770-607d008d6a0c",
     "date": "2026-12-19"

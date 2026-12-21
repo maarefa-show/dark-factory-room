@@ -2,8 +2,11 @@
 
 **Team:** Maarefa Labs · **Event:** Starfield Labs × BAND, Dark Factory Hackathon, 14–21 December 2026
 
-A room of four BAND agent seats that build a service together and check each other's work — and the
-Exposure service they produced.
+A room of four BAND agent seats configured to build and check a service — and the Exposure service
+that came out of it. **What actually ran:** the Planner dispatched once and the Builder wrote every
+part; the Reviewer and Integrator seats were configured and their mandates are in `mandates/`, but
+they did not run in the recorded build. `README.md` and `FACTORY.md` describe the build as it
+happened, not as it was designed.
 
 ## The service (what is submitted)
 
@@ -59,17 +62,20 @@ Being precise about this matters more than the claim:
 
 - The **Builder** seat wrote the service in 74 parts. Each part came back as a fenced block in the
   room and was written to the workspace by the runner.
-- **No seat has a shell.** The operator ran the event's harness after every part and posted its
-  failure output back into the room **verbatim**; the Builder fixed from that output. The operator
-  also assembled the parts into one file (see below). So the loop was: seat writes → harness answers
-  → seat fixes. The only *instruction* per stage was the dispatch message; the operator was the
-  shell, not a second author.
+- **No seat has a shell.** The operator ran the event's harness after every part and fed its failure
+  output back to the Builder between turns; the Builder fixed from that output. Those harness
+  outputs were delivered to the seat, **not posted into the room** — the room log holds the
+  Builder's own 80 messages (08:21–10:25 UTC on 19 December, exported as `room-build.json`), and the
+  harness output appears inside them only where the seat quotes it. The operator also assembled the
+  parts into one file (see below). So the loop was: seat writes → harness answers → seat fixes. The
+  only *instruction* per stage was the dispatch message; the operator was the shell, not a second
+  author.
 - The four seats running at once spent **65 model requests in 106 seconds** and exhausted a
   50-request daily cap on the free tier. From then on the band ran one seat at a time under a request
   watchdog, which is why the recorded build is a Builder-and-operator loop rather than four seats
-  talking continuously. A single earlier stage-1 pass by the Builder produced an 851-line service,
-  and the Reviewer's job there was to catch exactly what it caught: a syntax slip in a dict literal
-  and behaviour the Builder had inferred instead of read from the spec.
+  talking continuously. A single earlier stage-1 pass by the Builder produced an 851-line service.
+  The Reviewer seat was not exercised in the recorded run, so no review verdict exists for this
+  build: the defects were caught by the event harness, not by a reviewing seat.
 
 ## What the room wrote, and what the operator wrote
 
@@ -97,12 +103,14 @@ service on two different states at once and took the suite from 5 to 7 of 8 in o
 
 ## What the recorded run cost
 
-74 rounds. The only per-request counter that survived is `usage.json`: 34 requests on the
-OpenRouter free tier inside a 02:08–02:15 window on 19 December, which does not cover the whole
-build — the seats were switched to Groq when that free tier's 50-request daily cap ran out. For
-scale, four seats running at once spent 65 requests in 106 seconds before hitting the same cap.
-The rounds are also long because the seat's model was capped at 1,000 output tokens per turn, so a
-part that needed more came back in pieces.
+74 parts. The only per-request counter that survived is `usage.json`: 34 requests on the OpenRouter
+free tier inside a 02:08–02:15 window on 19 December, which covers that window only and not the
+build — the seats were switched to Groq when that free tier's 50-request daily cap ran out, and no
+per-request counter was kept for the Groq window. Token counts and spend for the Groq window were
+**not recorded**. For scale, four seats running at once spent 65 requests in 106 seconds before
+hitting the same cap. The parts are long because the seat's model was capped at 1,000 output tokens
+per turn, so a part that needed more came back in pieces. `FACTORY.md` carries the per-window table,
+including the figures that were never recorded.
 
 ## Repository map
 
@@ -111,7 +119,8 @@ part that needed more came back in pieces.
 | `stage-1/` | the service as the room left it: `app.py`, `Dockerfile`, `RUN.md` |
 | `mandates/` | one mandate per seat — how a seat works, not what it is working on |
 | `FACTORY.md` | seats, handoffs, what the design choices cost, the 74 rounds, the defects closed |
-| `room.json` | the BAND room the recorded run happened in, exported from Band |
+| `room.json` | the dispatch window of the BAND room, exported 19 Dec 00:33 UTC (00:07–00:15 UTC, 66 messages) |
+| `room-build.json` | the build window of the same room, exported 21 Dec from the Band API (08:21–10:25 UTC, 80 messages, all from the Builder seat) |
 | `usage.json` | per-seat request counts and wall-clock for the recorded window |
 | `demo/Dark-Factory-Demo.mp4` | 42-second screen capture of the room itself |
 

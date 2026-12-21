@@ -1,17 +1,23 @@
 # The factory
 
 A band of four seats in Band, each a separate agent process with its own identity, mandate and
-model, working in one room on one result repository. No seat is a proxy for the others: the
-plan, the code, the verdict and the integration each belong to a different seat.
+model, working in one room on one result repository. No seat is a proxy for the others: the plan,
+the code, the verdict and the integration are each meant to belong to a different seat.
+
+**What actually ran.** In the recorded run the Planner dispatched stage 1 and the Builder wrote
+every part of the service; the Reviewer and Integrator seats were configured, with mandates and
+handles of their own, but **they did not run** — no review verdict and no merge decision exists for
+this build. The defects were caught by the event harness, whose output the operator fed back to the
+Builder between turns. This document describes that run, not the intended design.
 
 ## Seats
 
 | Seat | Handle | Mandate | Model |
 |---|---|---|---|
-| Planner | `@maarefamohamed/factory-planner` | `mandates/factoryplanner.md` | qwen/qwen3.8-27b |
-| Builder | `@maarefamohamed/factory-builder` | `mandates/factorybuilder.md` | qwen/qwen3.8-27b |
-| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factoryreviewer.md` | qwen/qwen3.8-27b |
-| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factoryintegrator.md` | qwen/qwen3.8-27b |
+| Planner | `@maarefamohamed/factory-planner` | `mandates/factory-planner.md` | qwen/qwen3.8-27b |
+| Builder | `@maarefamohamed/factory-builder` | `mandates/factory-builder.md` | qwen/qwen3.8-27b |
+| Reviewer | `@maarefamohamed/factory-reviewer` | `mandates/factory-reviewer.md` | qwen/qwen3.8-27b |
+| Integrator | `@maarefamohamed/factory-integrator` | `mandates/factory-integrator.md` | qwen/qwen3.8-27b |
 
 Harness for every seat: the Band SDK with its GenericAdapter, one process per seat. Models are served through Groq's OpenAI-compatible endpoint on the free tier, so every seat runs an open-weight model. Each seat runs as its own
 process, connects to Band with its own agent key, and receives only the messages that mention it.
@@ -30,7 +36,9 @@ that matters on a multi-stage build.
 track. A mandate says how a seat works, not what it is working on, so the same four mandates can
 be pointed at another problem by changing only the dispatch.
 
-**The Reviewer re-runs the checks itself.** A Builder's transcript is not evidence. The cost is
+**The Reviewer is meant to re-run the checks itself** — a Builder's transcript is not evidence. In
+the recorded run this seat did not run, so the only independent check in that build was the event
+harness. The cost is
 duplicated compute on every stage; the gain is that a stage is never approved on a claim.
 
 **Tools are narrow.** Seats get file and shell tools rooted at the workspace plus the Band room
@@ -53,8 +61,17 @@ that opens a stage. Nothing is sent between dispatches: no verdict, no hint, no 
 
 ## Cost
 
-Measured model spend and wall-clock time per stage are recorded in `usage.json` and summarised
-here once the recorded run finishes.
+Per window, what was recorded and what was not. Free tiers cost $0; nothing here was paid for.
+
+| Window (19 Dec 2026) | Model · provider | Seats that ran | Requests | Tokens | Wall clock | Spend |
+|---|---|---|---|---|---|---|
+| 02:08–02:15 Cairo (00:08–00:15 UTC) | `nvidia/nemotron-3-ultra-550b-a55b` · OpenRouter free tier | Planner, Builder (Reviewer and Integrator did not run) | 34 | not recorded | 7 minutes | $0 |
+| 08:21–10:25 UTC (build window, 80 room messages) | `qwen/qwen3.8-27b` · Groq free tier | Builder only | not recorded | not recorded | 2 h 04 min (from the room's own message timestamps) | $0 |
+
+`usage.json` covers the first window only, and says so in its own notes. No per-request counter was
+kept for the Groq window, so its request count, token count and spend are recorded here as **not
+recorded** rather than estimated. The 1,000-output-token-per-minute cap of that free tier is what
+set the pace of the build.
 
 What we measured while developing the factory, so a team standing it up knows what to budget:
 
@@ -103,7 +120,9 @@ then fixed: the reset route's status code, its state shape, its token loading; t
 advisory handlers' required fields; the scan handler's idempotency helper; the exposures handler's
 query parsing, signature and iteration over the state dicts. Stage-1 still reports 7 failed, 1 passed
 at the end of round 29 — the exposures arithmetic and everything downstream of it (plans, summary,
-changes) is where the run currently stands. The room holds every one of those messages.
+changes) is where the run currently stands. The room holds the Builder's own messages for every one
+of those parts (`room-build.json`, 80 messages); the harness output the operator fed back between
+turns was delivered to the seat and is not itself posted in the room.
 
 By round 33 the surface had moved a long way: reset, releases, advisories and scans answer
 correctly, and `/exposures` returns rows. The suite still reported 7 failed, 1 passed at that
